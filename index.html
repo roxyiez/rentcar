@@ -1,311 +1,897 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kwitansi Rental Mobil</title>
-<style>
-:root{--bg:#e8ecf1;--panel:#fff;--ink:#14213d;--muted:#5b6678;--line:#c9d1dc;--accent:#0f5c4d;--accent-ink:#fff;--danger:#a4262c}
-@media (prefers-color-scheme:dark){:root{--bg:#10151c;--panel:#1a222d;--ink:#e6ebf2;--muted:#9aa6b8;--line:#33404f;--accent:#3fb8a0;--accent-ink:#06201a;--danger:#ff8a8f}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.app{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding:20px;max-width:1200px;margin:0 auto;align-items:start}
-@media(max-width:860px){.app{grid-template-columns:1fr}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-h1{font-size:18px;margin:0 0 12px}
-h2{font-size:14px;margin:18px 0 8px;font-weight:600}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
-input,textarea{width:100%;padding:8px 10px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px}
-input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-button{font:inherit;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
-button.link{border:0;padding:2px 6px;color:var(--accent)}
-button.link.del{color:var(--danger)}
-details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:600;font-size:14px}
-.hist{list-style:none;margin:8px 0 0;padding:0;max-height:240px;overflow:auto}
-.hist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
-.hist small{color:var(--muted);display:block}
-.empty{color:var(--muted);font-size:13px;margin:8px 0 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.on{opacity:1}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kwitansi Rental Mobil</title>
+    <style>
+      :root {
+        --bg: #e8ecf1;
+        --panel: #fff;
+        --ink: #14213d;
+        --muted: #5b6678;
+        --line: #c9d1dc;
+        --accent: #0f5c4d;
+        --accent-ink: #fff;
+        --danger: #a4262c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10151c;
+          --panel: #1a222d;
+          --ink: #e6ebf2;
+          --muted: #9aa6b8;
+          --line: #33404f;
+          --accent: #3fb8a0;
+          --accent-ink: #06201a;
+          --danger: #ff8a8f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.45 "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: minmax(300px, 380px) 1fr;
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 18px 0 8px;
+        font-weight: 600;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 10px 0 3px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 8px 10px;
+        font: inherit;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      input:focus,
+      textarea:focus,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      button {
+        font: inherit;
+        padding: 9px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button.main {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      button.link {
+        border: 0;
+        padding: 2px 6px;
+        color: var(--accent);
+      }
+      button.link.del {
+        color: var(--danger);
+      }
+      details {
+        margin-top: 14px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .hist {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+        max-height: 240px;
+        overflow: auto;
+      }
+      .hist li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .hist small {
+        color: var(--muted);
+        display: block;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 8px 0 0;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.on {
+        opacity: 1;
+      }
 
-/* kertas kwitansi */
-.sheet{overflow-x:auto}
-.paper{background:#fff;color:#111;width:210mm;max-width:100%;min-height:200mm;margin:0 auto;padding:12mm 14mm;font:13px/1.5 Arial,Helvetica,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.18)}
-.kop{display:flex;gap:14px;align-items:center;padding-bottom:8px;border-bottom:3px double #111}
-.logo{width:64px;height:64px;flex:none;border:1px dashed #999;display:flex;align-items:center;justify-content:center;font-size:11px;color:#888}
-.logo img{width:100%;height:100%;object-fit:contain}
-.logo.has{border:0}
-.kop h3{margin:0;font-size:22px;letter-spacing:.3px}
-.kop p{margin:1px 0;font-size:11px}
-.judul{font-size:17px;font-weight:700;margin:14px 0 4px;padding-bottom:4px;border-bottom:1px solid #111}
-.sub{font-weight:700;margin:12px 0 8px}
-.r{display:flex;gap:6px;margin:7px 0;align-items:flex-end}
-.r .l{flex:none;width:130px}
-.r .c{flex:none}
-.v{flex:1;border-bottom:1px solid #777;min-height:18px;padding:0 4px;word-break:break-word}
-.v.b{font-weight:700}
-ul.u{margin:0;padding-left:20px}
+      /* kertas kwitansi */
+      .sheet {
+        overflow-x: auto;
+      }
+      .paper {
+        background: #fff;
+        color: #111;
+        width: 210mm;
+        max-width: 100%;
+        min-height: 200mm;
+        margin: 0 auto;
+        padding: 12mm 14mm;
+        font:
+          13px/1.5 Arial,
+          Helvetica,
+          sans-serif;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+      }
+      .kop {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding-bottom: 8px;
+        border-bottom: 3px double #111;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        flex: none;
+        border: 1px dashed #999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: #888;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .logo.has {
+        border: 0;
+      }
+      .kop h3 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.3px;
+      }
+      .kop p {
+        margin: 1px 0;
+        font-size: 11px;
+      }
+      .judul {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 14px 0 4px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #111;
+      }
+      .sub {
+        font-weight: 700;
+        margin: 12px 0 8px;
+      }
+      .r {
+        display: flex;
+        gap: 6px;
+        margin: 7px 0;
+        align-items: flex-end;
+      }
+      .r .l {
+        flex: none;
+        width: 130px;
+      }
+      .r .c {
+        flex: none;
+      }
+      .v {
+        flex: 1;
+        border-bottom: 1px solid #777;
+        min-height: 18px;
+        padding: 0 4px;
+        word-break: break-word;
+      }
+      .v.b {
+        font-weight: 700;
+      }
+      ul.u {
+        margin: 0;
+        padding-left: 20px;
+      }
 
-/* tanda tangan: rata tengah di tiap kolom */
-.ttd{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px;text-align:center;break-inside:avoid;page-break-inside:avoid}
-.ttd .t{font-size:14px}
-.ttd small{display:block;color:#444;font-size:11px;margin-top:2px}
-.ttd .box{height:85px}
-.ttd .n{width:70%;margin:0 auto;border-bottom:2px solid #111;min-height:22px;padding:0 4px 2px;text-align:center;font-weight:700}
+      /* tanda tangan: rata tengah di tiap kolom */
+      .ttd {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 26px;
+        text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .ttd .t {
+        font-size: 14px;
+      }
+      .ttd small {
+        display: block;
+        color: #444;
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      .ttd .box {
+        height: 85px;
+      }
+      .ttd .n {
+        width: 70%;
+        margin: 0 auto;
+        border-bottom: 2px solid #111;
+        min-height: 22px;
+        padding: 0 4px 2px;
+        text-align: center;
+        font-weight: 700;
+      }
 
-@media print{
-  @page{size:A4;margin:0}
-  body{background:#fff}
-  .panel,.toast{display:none!important}
-  .app{display:block;padding:0;max-width:none}
-  .sheet{overflow:visible}
-  html,body{margin:0;padding:0;height:auto}
-  .paper{box-shadow:none;width:210mm;max-width:none;min-height:0;height:auto;margin:0;padding:14mm 16mm;overflow:visible}
-  .v{border-bottom-color:#555}
-}
-</style>
-</head>
-<body>
-<div class="app">
-  <div class="panel">
-    <h1>Kwitansi sewa mobil</h1>
-    <div class="row">
-      <div><label for="nomor">Nomor</label><input id="nomor"></div>
-      <div><label for="tanggal">Tanggal</label><input id="tanggal" type="date"></div>
-    </div>
+      @media print {
+        @page {
+          size: A4;
+          margin: 0;
+        }
+        body {
+          background: #fff;
+        }
+        .panel,
+        .toast {
+          display: none !important;
+        }
+        .app {
+          display: block;
+          padding: 0;
+          max-width: none;
+        }
+        .sheet {
+          overflow: visible;
+        }
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+          height: auto;
+        }
+        .paper {
+          box-shadow: none;
+          width: 210mm;
+          max-width: none;
+          min-height: 0;
+          height: auto;
+          margin: 0;
+          padding: 14mm 16mm;
+          overflow: visible;
+        }
+        .v {
+          border-bottom-color: #555;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="panel">
+        <h1>Kwitansi sewa mobil</h1>
+        <div class="row">
+          <div><label for="nomor">Nomor</label><input id="nomor" /></div>
+          <div>
+            <label for="tanggal">Tanggal</label
+            ><input id="tanggal" type="date" />
+          </div>
+        </div>
 
-    <h2>Telah diterima dari</h2>
-    <label for="nama">Nama</label><input id="nama" autocomplete="off">
-    <label for="alamat">Alamat</label><input id="alamat" autocomplete="off">
-    <label for="hp">No. HP</label><input id="hp" inputmode="tel" autocomplete="off">
+        <h2>Telah diterima dari</h2>
+        <label for="nama">Nama</label><input id="nama" autocomplete="off" />
+        <label for="alamat">Alamat</label
+        ><input id="alamat" autocomplete="off" /> <label for="hp">No. HP</label
+        ><input id="hp" inputmode="tel" autocomplete="off" />
 
-    <h2>Pembayaran</h2>
-    <label for="uang">Jumlah uang (Rp)</label><input id="uang" inputmode="numeric" placeholder="contoh: 1.500.000" autocomplete="off">
-    <label for="terbilang">Terbilang (otomatis, bisa diedit)</label><textarea id="terbilang" rows="2"></textarea>
+        <h2>Pembayaran</h2>
+        <label for="uang">Jumlah uang (Rp)</label
+        ><input
+          id="uang"
+          inputmode="numeric"
+          placeholder="contoh: 1.500.000"
+          autocomplete="off"
+        />
+        <label for="terbilang">Terbilang (otomatis, bisa diedit)</label
+        ><textarea id="terbilang" rows="2"></textarea>
 
-    <h2>Sewa kendaraan</h2>
-    <label for="mobil">Jenis / tipe mobil</label><input id="mobil" autocomplete="off">
-    <label for="nopol">Nomor polisi</label><input id="nopol" autocomplete="off">
-    <div class="row">
-      <div><label for="mulai">Sewa mulai</label><input id="mulai" type="date"></div>
-      <div><label for="selesai">Sampai</label><input id="selesai" type="date"></div>
-    </div>
-    <label for="ket">Keterangan</label><input id="ket" autocomplete="off">
+        <h2>Sewa kendaraan</h2>
+        <label for="mobil">Jenis / tipe mobil</label
+        ><input id="mobil" autocomplete="off" />
+        <label for="nopol">Nomor polisi</label
+        ><input id="nopol" autocomplete="off" />
+        <div class="row">
+          <div>
+            <label for="mulai">Sewa mulai</label
+            ><input id="mulai" type="date" />
+          </div>
+          <div>
+            <label for="selesai">Sampai</label
+            ><input id="selesai" type="date" />
+          </div>
+        </div>
+        <label for="ket">Keterangan</label><input id="ket" autocomplete="off" />
 
-    <div class="row">
-      <div><label for="penerima">Nama penerima</label><input id="penerima" autocomplete="off"></div>
-      <div><label for="penyewa">Nama penyewa</label><input id="penyewa" autocomplete="off"></div>
-    </div>
+        <div class="row">
+          <div>
+            <label for="penerima">Nama penerima</label
+            ><input id="penerima" autocomplete="off" />
+          </div>
+          <div>
+            <label for="penyewa">Nama penyewa</label
+            ><input id="penyewa" autocomplete="off" />
+          </div>
+        </div>
 
-    <div class="btns">
-      <button class="main" id="btnPrint">Simpan PDF / cetak</button>
-      <button id="btnSave">Simpan ke riwayat</button>
-      <button id="btnNew">Kwitansi baru</button>
-    </div>
+        <div class="btns">
+          <button class="main" id="btnPrint">Simpan PDF / cetak</button>
+          <button id="btnSave">Simpan ke riwayat</button>
+          <button id="btnNew">Kwitansi baru</button>
+        </div>
 
-    <details>
-      <summary>Kop surat</summary>
-      <label for="kNama">Nama rental</label><input id="kNama">
-      <label for="kTag">Tagline layanan</label><input id="kTag">
-      <label for="kAlamat">Alamat</label><input id="kAlamat">
-      <label for="kKontak">Telepon / WA / email</label><input id="kKontak">
-      <label for="kLogo">Logo (gambar)</label><input id="kLogo" type="file" accept="image/*">
-      <div class="btns"><button id="btnLogoDel">Hapus logo</button></div>
-    </details>
+        <details>
+          <summary>Kop surat</summary>
+          <label for="kNama">Nama rental</label><input id="kNama" />
+          <label for="kTag">Tagline layanan</label><input id="kTag" />
+          <label for="kAlamat">Alamat</label><input id="kAlamat" />
+          <label for="kKontak">Telepon / WA / email</label
+          ><input id="kKontak" /> <label for="kLogo">Logo (gambar)</label
+          ><input id="kLogo" type="file" accept="image/*" />
+          <div class="btns"><button id="btnLogoDel">Hapus logo</button></div>
+        </details>
 
-    <details open>
-      <summary>Riwayat</summary>
-      <ul class="hist" id="hist"></ul>
-      <p class="empty" id="histEmpty">Belum ada kwitansi tersimpan.</p>
-    </details>
-  </div>
+        <details open>
+          <summary>Riwayat</summary>
+          <ul class="hist" id="hist"></ul>
+          <p class="empty" id="histEmpty">Belum ada kwitansi tersimpan.</p>
+        </details>
+      </div>
 
-  <div class="sheet">
-    <div class="paper" id="paper">
-      <div class="kop">
-        <div class="logo" id="pLogo">LOGO</div>
-        <div>
-          <h3 id="pkNama"></h3>
-          <p id="pkTag"></p><p id="pkAlamat"></p><p id="pkKontak"></p>
+      <div class="sheet">
+        <div class="paper" id="paper">
+          <div class="kop">
+            <div class="logo" id="pLogo">LOGO</div>
+            <div>
+              <h3 id="pkNama"></h3>
+              <p id="pkTag"></p>
+              <p id="pkAlamat"></p>
+              <p id="pkKontak"></p>
+            </div>
+          </div>
+          <div class="judul">KWITANSI / INVOICE SEWA MOBIL</div>
+          <div class="sub">KWITANSI</div>
+          <div class="r">
+            <span class="l">Nomor</span><span class="c">:</span
+            ><span class="v" id="pNomor"></span>
+          </div>
+          <div class="r">
+            <span class="l">Tanggal</span><span class="c">:</span
+            ><span class="v" id="pTanggal"></span>
+          </div>
+          <div style="margin-top: 16px">Telah diterima dari :</div>
+          <div class="r">
+            <span class="l">Nama</span><span class="c">:</span
+            ><span class="v" id="pNama"></span>
+          </div>
+          <div class="r">
+            <span class="l">Alamat</span><span class="c">:</span
+            ><span class="v" id="pAlamat"></span>
+          </div>
+          <div class="r">
+            <span class="l">No. HP</span><span class="c">:</span
+            ><span class="v" id="pHp"></span>
+          </div>
+          <div class="r" style="margin-top: 16px">
+            <span class="l">Uang sebesar</span><span class="c">:</span><b>Rp</b
+            ><span class="v b" id="pUang"></span>
+          </div>
+          <div class="r">
+            <span class="l">Terbilang</span><span class="c">:</span
+            ><span class="v" id="pTerbilang"></span>
+          </div>
+          <div style="margin-top: 16px">Untuk pembayaran sewa kendaraan :</div>
+          <ul class="u">
+            <li>
+              <div class="r">
+                <span class="l" style="width: 125px">Jenis / Tipe Mobil</span
+                ><span class="c">:</span><span class="v" id="pMobil"></span>
+              </div>
+            </li>
+            <li>
+              <div class="r">
+                <span class="l" style="width: 125px">Nomor Polisi</span
+                ><span class="c">:</span><span class="v" id="pNopol"></span>
+              </div>
+            </li>
+            <li>
+              <div class="r">
+                <span class="l" style="width: 125px">Masa Sewa</span
+                ><span class="c">:</span><span class="v" id="pSewa"></span>
+              </div>
+            </li>
+            <li>
+              <div class="r">
+                <span class="l" style="width: 125px">Keterangan</span
+                ><span class="c">:</span><span class="v" id="pKet"></span>
+              </div>
+            </li>
+          </ul>
+          <div class="ttd">
+            <div>
+              <div class="t">Penerima,</div>
+              <small>( Nama &amp; Tanda Tangan )</small>
+              <div class="box"></div>
+              <div class="n" id="pPenerima"></div>
+            </div>
+            <div>
+              <div class="t">Penyewa,</div>
+              <small>( Nama &amp; Tanda Tangan )</small>
+              <div class="box"></div>
+              <div class="n" id="pPenyewa"></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="judul">KWITANSI / INVOICE SEWA MOBIL</div>
-      <div class="sub">KWITANSI</div>
-      <div class="r"><span class="l">Nomor</span><span class="c">:</span><span class="v" id="pNomor"></span></div>
-      <div class="r"><span class="l">Tanggal</span><span class="c">:</span><span class="v" id="pTanggal"></span></div>
-      <div style="margin-top:16px">Telah diterima dari :</div>
-      <div class="r"><span class="l">Nama</span><span class="c">:</span><span class="v" id="pNama"></span></div>
-      <div class="r"><span class="l">Alamat</span><span class="c">:</span><span class="v" id="pAlamat"></span></div>
-      <div class="r"><span class="l">No. HP</span><span class="c">:</span><span class="v" id="pHp"></span></div>
-      <div class="r" style="margin-top:16px"><span class="l">Uang sebesar</span><span class="c">:</span><b>Rp</b><span class="v b" id="pUang"></span></div>
-      <div class="r"><span class="l">Terbilang</span><span class="c">:</span><span class="v" id="pTerbilang"></span></div>
-      <div style="margin-top:16px">Untuk pembayaran sewa kendaraan :</div>
-      <ul class="u">
-        <li><div class="r"><span class="l" style="width:125px">Jenis / Tipe Mobil</span><span class="c">:</span><span class="v" id="pMobil"></span></div></li>
-        <li><div class="r"><span class="l" style="width:125px">Nomor Polisi</span><span class="c">:</span><span class="v" id="pNopol"></span></div></li>
-        <li><div class="r"><span class="l" style="width:125px">Masa Sewa</span><span class="c">:</span><span class="v" id="pSewa"></span></div></li>
-        <li><div class="r"><span class="l" style="width:125px">Keterangan</span><span class="c">:</span><span class="v" id="pKet"></span></div></li>
-      </ul>
-      <div class="ttd">
-        <div>
-          <div class="t">Penerima,</div>
-          <small>( Nama &amp; Tanda Tangan )</small>
-          <div class="box"></div>
-          <div class="n" id="pPenerima"></div>
-        </div>
-        <div>
-          <div class="t">Penyewa,</div>
-          <small>( Nama &amp; Tanda Tangan )</small>
-          <div class="box"></div>
-          <div class="n" id="pPenyewa"></div>
-        </div>
-      </div>
     </div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+    <div class="toast" id="toast"></div>
 
-<script>
-(function(){
-  var $ = function(id){return document.getElementById(id)};
-  var FIELDS = ['nomor','tanggal','nama','alamat','hp','uang','terbilang','mobil','nopol','mulai','selesai','ket','penerima','penyewa'];
-  var KOP = {kNama:'V&V Rent Car', kTag:'Rental Mobil', kAlamat:'VBI 3 Blok AB 6 No.2, Bogor Utara', kKontak:'', kLogo:''};
-  var K_HIST='kwitansi:riwayat', K_SEQ='kwitansi:seq', K_KOP='kwitansi:kop';
-  var autoTerbilang = true;
+    <script>
+      (function () {
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var FIELDS = [
+          "nomor",
+          "tanggal",
+          "nama",
+          "alamat",
+          "hp",
+          "uang",
+          "terbilang",
+          "mobil",
+          "nopol",
+          "mulai",
+          "selesai",
+          "ket",
+          "penerima",
+          "penyewa",
+        ];
+        var KOP = {
+          kNama: "V&V Rent Car",
+          kTag: "Rental Mobil",
+          kAlamat: "VBI 3 Blok AB 6 No.2, Bogor Utara",
+          kKontak: "",
+          kLogo: "",
+        };
+        var K_HIST = "kwitansi:riwayat",
+          K_SEQ = "kwitansi:seq",
+          K_KOP = "kwitansi:kop";
+        var autoTerbilang = true;
 
-  function load(k, def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
-  function store(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+        function load(k, def) {
+          try {
+            var v = localStorage.getItem(k);
+            return v ? JSON.parse(v) : def;
+          } catch (e) {
+            return def;
+          }
+        }
+        function store(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
 
-  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on')},2000); }
+        function toast(t) {
+          var el = $("toast");
+          el.textContent = t;
+          el.classList.add("on");
+          clearTimeout(toast.t);
+          toast.t = setTimeout(function () {
+            el.classList.remove("on");
+          }, 2000);
+        }
 
-  /* ---------- terbilang ---------- */
-  var S=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
-  function tb(n){
-    if(n<12) return S[n];
-    if(n<20) return tb(n-10)+' belas';
-    if(n<100) return tb(Math.floor(n/10))+' puluh'+(n%10?' '+tb(n%10):'');
-    if(n<200) return 'seratus'+(n>100?' '+tb(n-100):'');
-    if(n<1000) return tb(Math.floor(n/100))+' ratus'+(n%100?' '+tb(n%100):'');
-    if(n<2000) return 'seribu'+(n>1000?' '+tb(n-1000):'');
-    var u=[[1e12,'triliun'],[1e9,'miliar'],[1e6,'juta'],[1e3,'ribu']];
-    for(var i=0;i<u.length;i++){ if(n>=u[i][0]){ var q=Math.floor(n/u[i][0]), r=n%u[i][0]; return tb(q)+' '+u[i][1]+(r?' '+tb(r):''); } }
-  }
-  function terbilang(n){ if(!n) return ''; var t=tb(n)+' rupiah'; return t.charAt(0).toUpperCase()+t.slice(1); }
-  function digits(s){ return parseInt(String(s).replace(/\D/g,''),10)||0; }
-  function rupiah(n){ return n? n.toLocaleString('id-ID') : ''; }
+        /* ---------- terbilang ---------- */
+        var S = [
+          "",
+          "satu",
+          "dua",
+          "tiga",
+          "empat",
+          "lima",
+          "enam",
+          "tujuh",
+          "delapan",
+          "sembilan",
+          "sepuluh",
+          "sebelas",
+        ];
+        function tb(n) {
+          if (n < 12) return S[n];
+          if (n < 20) return tb(n - 10) + " belas";
+          if (n < 100)
+            return (
+              tb(Math.floor(n / 10)) +
+              " puluh" +
+              (n % 10 ? " " + tb(n % 10) : "")
+            );
+          if (n < 200) return "seratus" + (n > 100 ? " " + tb(n - 100) : "");
+          if (n < 1000)
+            return (
+              tb(Math.floor(n / 100)) +
+              " ratus" +
+              (n % 100 ? " " + tb(n % 100) : "")
+            );
+          if (n < 2000) return "seribu" + (n > 1000 ? " " + tb(n - 1000) : "");
+          var u = [
+            [1e12, "triliun"],
+            [1e9, "miliar"],
+            [1e6, "juta"],
+            [1e3, "ribu"],
+          ];
+          for (var i = 0; i < u.length; i++) {
+            if (n >= u[i][0]) {
+              var q = Math.floor(n / u[i][0]),
+                r = n % u[i][0];
+              return tb(q) + " " + u[i][1] + (r ? " " + tb(r) : "");
+            }
+          }
+        }
+        function terbilang(n) {
+          if (!n) return "";
+          var t = tb(n) + " rupiah";
+          return t.charAt(0).toUpperCase() + t.slice(1);
+        }
+        function digits(s) {
+          return parseInt(String(s).replace(/\D/g, ""), 10) || 0;
+        }
+        function rupiah(n) {
+          return n ? n.toLocaleString("id-ID") : "";
+        }
 
-  /* ---------- tanggal ---------- */
-  var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-  function tgl(v){ if(!v) return ''; var p=v.split('-'); return parseInt(p[2],10)+' '+BLN[parseInt(p[1],10)-1]+' '+p[0]; }
-  function today(){ var d=new Date(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2); return d.getFullYear()+'-'+m+'-'+dd; }
+        /* ---------- tanggal ---------- */
+        var BLN = [
+          "Januari",
+          "Februari",
+          "Maret",
+          "April",
+          "Mei",
+          "Juni",
+          "Juli",
+          "Agustus",
+          "September",
+          "Oktober",
+          "November",
+          "Desember",
+        ];
+        function tgl(v) {
+          if (!v) return "";
+          var p = v.split("-");
+          return (
+            parseInt(p[2], 10) + " " + BLN[parseInt(p[1], 10) - 1] + " " + p[0]
+          );
+        }
+        function today() {
+          var d = new Date(),
+            m = ("0" + (d.getMonth() + 1)).slice(-2),
+            dd = ("0" + d.getDate()).slice(-2);
+          return d.getFullYear() + "-" + m + "-" + dd;
+        }
 
-  /* ---------- nomor otomatis ---------- */
-  function nextNumber(){
-    var d=new Date(), ym=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2);
-    var s=load(K_SEQ,{ym:ym,n:0}); var n=(s.ym===ym?s.n:0)+1;
-    return 'KW/'+ym+'/'+('00'+n).slice(-3);
-  }
-  function commitNumber(no){
-    var m=/^KW\/(\d{6})\/(\d+)$/.exec(no); if(!m) return;
-    var s=load(K_SEQ,{ym:m[1],n:0}), n=parseInt(m[2],10);
-    if(s.ym!==m[1]||n>s.n) store(K_SEQ,{ym:m[1],n:n});
-  }
+        /* ---------- nomor otomatis ---------- */
+        function nextNumber() {
+          var d = new Date(),
+            ym = d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2);
+          var s = load(K_SEQ, { ym: ym, n: 0 });
+          var n = (s.ym === ym ? s.n : 0) + 1;
+          return "KW/" + ym + "/" + ("00" + n).slice(-3);
+        }
+        function commitNumber(no) {
+          var m = /^KW\/(\d{6})\/(\d+)$/.exec(no);
+          if (!m) return;
+          var s = load(K_SEQ, { ym: m[1], n: 0 }),
+            n = parseInt(m[2], 10);
+          if (s.ym !== m[1] || n > s.n) store(K_SEQ, { ym: m[1], n: n });
+        }
 
-  /* ---------- preview ---------- */
-  function set(id,t){ $(id).textContent=t; }
-  function render(){
-    var v=function(k){return $(k).value.trim()};
-    set('pNomor',v('nomor')); set('pTanggal',tgl($('tanggal').value));
-    set('pNama',v('nama')); set('pAlamat',v('alamat')); set('pHp',v('hp'));
-    set('pUang',v('uang')); set('pTerbilang',v('terbilang'));
-    set('pMobil',v('mobil')); set('pNopol',v('nopol')); set('pKet',v('ket'));
-    var a=tgl($('mulai').value), b=tgl($('selesai').value);
-    set('pSewa', a||b ? 'Tanggal '+(a||'......')+' s/d '+(b||'......') : '');
-    set('pPenerima',v('penerima')); set('pPenyewa',v('penyewa'));
-    set('pkNama',KOP.kNama); set('pkTag',KOP.kTag); set('pkAlamat',KOP.kAlamat); set('pkKontak',KOP.kKontak);
-    var lg=$('pLogo');
-    if(KOP.kLogo){ lg.className='logo has'; lg.innerHTML=''; var im=document.createElement('img'); im.src=KOP.kLogo; im.alt='Logo'; lg.appendChild(im); }
-    else { lg.className='logo'; lg.textContent='LOGO'; }
-  }
+        /* ---------- preview ---------- */
+        function set(id, t) {
+          $(id).textContent = t;
+        }
+        function render() {
+          var v = function (k) {
+            return $(k).value.trim();
+          };
+          set("pNomor", v("nomor"));
+          set("pTanggal", tgl($("tanggal").value));
+          set("pNama", v("nama"));
+          set("pAlamat", v("alamat"));
+          set("pHp", v("hp"));
+          set("pUang", v("uang"));
+          set("pTerbilang", v("terbilang"));
+          set("pMobil", v("mobil"));
+          set("pNopol", v("nopol"));
+          set("pKet", v("ket"));
+          var a = tgl($("mulai").value),
+            b = tgl($("selesai").value);
+          set(
+            "pSewa",
+            a || b
+              ? "Tanggal " + (a || "......") + " s/d " + (b || "......")
+              : "",
+          );
+          set("pPenerima", v("penerima"));
+          set("pPenyewa", v("penyewa"));
+          set("pkNama", KOP.kNama);
+          set("pkTag", KOP.kTag);
+          set("pkAlamat", KOP.kAlamat);
+          set("pkKontak", KOP.kKontak);
+          var lg = $("pLogo");
+          if (KOP.kLogo) {
+            lg.className = "logo has";
+            lg.innerHTML = "";
+            var im = document.createElement("img");
+            im.src = KOP.kLogo;
+            im.alt = "Logo";
+            lg.appendChild(im);
+          } else {
+            lg.className = "logo";
+            lg.textContent = "LOGO";
+          }
+        }
 
-  /* ---------- form ---------- */
-  function getData(){ var o={}; FIELDS.forEach(function(k){o[k]=$(k).value}); return o; }
-  function setData(o){ FIELDS.forEach(function(k){$(k).value=o[k]||''}); autoTerbilang=!o.terbilang; render(); }
-  function blank(){
-    setData({nomor:nextNumber(),tanggal:today()});
-    autoTerbilang=true;
-    var pen=load('kwitansi:penerima',''); if(pen){ $('penerima').value=pen; }
-    render();
-  }
+        /* ---------- form ---------- */
+        function getData() {
+          var o = {};
+          FIELDS.forEach(function (k) {
+            o[k] = $(k).value;
+          });
+          return o;
+        }
+        function setData(o) {
+          FIELDS.forEach(function (k) {
+            $(k).value = o[k] || "";
+          });
+          autoTerbilang = !o.terbilang;
+          render();
+        }
+        function blank() {
+          setData({ nomor: nextNumber(), tanggal: today() });
+          autoTerbilang = true;
+          var pen = load("kwitansi:penerima", "");
+          if (pen) {
+            $("penerima").value = pen;
+          }
+          render();
+        }
 
-  $('uang').addEventListener('input',function(){
-    var n=digits(this.value); this.value=rupiah(n);
-    if(autoTerbilang) $('terbilang').value=terbilang(n);
-    render();
-  });
-  $('terbilang').addEventListener('input',function(){ autoTerbilang=!this.value.trim(); render(); });
-  FIELDS.forEach(function(k){ if(k!=='uang'&&k!=='terbilang') $(k).addEventListener('input',render); });
+        $("uang").addEventListener("input", function () {
+          var n = digits(this.value);
+          this.value = rupiah(n);
+          if (autoTerbilang) $("terbilang").value = terbilang(n);
+          render();
+        });
+        $("terbilang").addEventListener("input", function () {
+          autoTerbilang = !this.value.trim();
+          render();
+        });
+        FIELDS.forEach(function (k) {
+          if (k !== "uang" && k !== "terbilang")
+            $(k).addEventListener("input", render);
+        });
 
-  /* ---------- kop ---------- */
-  function loadKop(){ var s=load(K_KOP,{}); for(var k in KOP){ if(s[k]!==undefined) KOP[k]=s[k]; } ['kNama','kTag','kAlamat','kKontak'].forEach(function(k){$(k).value=KOP[k]}); }
-  ['kNama','kTag','kAlamat','kKontak'].forEach(function(k){
-    $(k).addEventListener('input',function(){ KOP[k]=this.value; store(K_KOP,KOP); render(); });
-  });
-  $('kLogo').addEventListener('change',function(){
-    var f=this.files[0]; if(!f) return;
-    var r=new FileReader();
-    r.onload=function(){
-      var img=new Image();
-      img.onload=function(){
-        var s=Math.min(1,256/Math.max(img.width,img.height)), c=document.createElement('canvas');
-        c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
-        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-        KOP.kLogo=c.toDataURL('image/png'); if(!store(K_KOP,KOP)) toast('Logo dipakai, tapi tidak bisa disimpan permanen'); render();
-      };
-      img.src=r.result;
-    };
-    r.readAsDataURL(f);
-  });
-  $('btnLogoDel').addEventListener('click',function(){ KOP.kLogo=''; $('kLogo').value=''; store(K_KOP,KOP); render(); });
+        /* ---------- kop ---------- */
+        function loadKop() {
+          var s = load(K_KOP, {});
+          for (var k in KOP) {
+            if (s[k] !== undefined) KOP[k] = s[k];
+          }
+          ["kNama", "kTag", "kAlamat", "kKontak"].forEach(function (k) {
+            $(k).value = KOP[k];
+          });
+        }
+        ["kNama", "kTag", "kAlamat", "kKontak"].forEach(function (k) {
+          $(k).addEventListener("input", function () {
+            KOP[k] = this.value;
+            store(K_KOP, KOP);
+            render();
+          });
+        });
+        $("kLogo").addEventListener("change", function () {
+          var f = this.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+              var s = Math.min(1, 256 / Math.max(img.width, img.height)),
+                c = document.createElement("canvas");
+              c.width = Math.round(img.width * s);
+              c.height = Math.round(img.height * s);
+              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+              KOP.kLogo = c.toDataURL("image/png");
+              if (!store(K_KOP, KOP))
+                toast("Logo dipakai, tapi tidak bisa disimpan permanen");
+              render();
+            };
+            img.src = r.result;
+          };
+          r.readAsDataURL(f);
+        });
+        $("btnLogoDel").addEventListener("click", function () {
+          KOP.kLogo = "";
+          $("kLogo").value = "";
+          store(K_KOP, KOP);
+          render();
+        });
 
-  /* ---------- riwayat ---------- */
-  function renderHist(){
-    var h=load(K_HIST,[]), ul=$('hist'); ul.innerHTML='';
-    $('histEmpty').style.display=h.length?'none':'block';
-    h.forEach(function(d,i){
-      var li=document.createElement('li'), box=document.createElement('div');
-      var t=document.createElement('span'); t.textContent=(d.nomor||'-')+' - '+(d.nama||'tanpa nama');
-      var s=document.createElement('small'); s.textContent=(d.uang?'Rp '+d.uang+' - ':'')+tgl(d.tanggal);
-      box.appendChild(t); box.appendChild(s);
-      var act=document.createElement('div');
-      var o=document.createElement('button'); o.className='link'; o.textContent='Buka'; o.onclick=function(){ setData(d); window.scrollTo(0,0); };
-      var x=document.createElement('button'); x.className='link del'; x.textContent='Hapus';
-      x.onclick=function(){ if(x.dataset.sure){ var a=load(K_HIST,[]); a.splice(i,1); store(K_HIST,a); renderHist(); } else { x.dataset.sure=1; x.textContent='Yakin?'; setTimeout(function(){delete x.dataset.sure; x.textContent='Hapus'},2500); } };
-      act.appendChild(o); act.appendChild(x); li.appendChild(box); li.appendChild(act); ul.appendChild(li);
-    });
-  }
-  function save(){
-    var d=getData();
-    if(!d.nama||!digits(d.uang)){ toast('Isi nama dan jumlah uang dulu'); return false; }
-    var h=load(K_HIST,[]), idx=-1;
-    h.forEach(function(x,i){ if(x.nomor===d.nomor) idx=i; });
-    if(idx>=0) h[idx]=d; else h.unshift(d);
-    if(!store(K_HIST,h)){ toast('Gagal menyimpan: penyimpanan browser tidak tersedia'); return false; }
-    commitNumber(d.nomor); store('kwitansi:penerima',d.penerima); renderHist(); toast('Tersimpan di riwayat'); return true;
-  }
+        /* ---------- riwayat ---------- */
+        function renderHist() {
+          var h = load(K_HIST, []),
+            ul = $("hist");
+          ul.innerHTML = "";
+          $("histEmpty").style.display = h.length ? "none" : "block";
+          h.forEach(function (d, i) {
+            var li = document.createElement("li"),
+              box = document.createElement("div");
+            var t = document.createElement("span");
+            t.textContent = (d.nomor || "-") + " - " + (d.nama || "tanpa nama");
+            var s = document.createElement("small");
+            s.textContent =
+              (d.uang ? "Rp " + d.uang + " - " : "") + tgl(d.tanggal);
+            box.appendChild(t);
+            box.appendChild(s);
+            var act = document.createElement("div");
+            var o = document.createElement("button");
+            o.className = "link";
+            o.textContent = "Buka";
+            o.onclick = function () {
+              setData(d);
+              window.scrollTo(0, 0);
+            };
+            var x = document.createElement("button");
+            x.className = "link del";
+            x.textContent = "Hapus";
+            x.onclick = function () {
+              if (x.dataset.sure) {
+                var a = load(K_HIST, []);
+                a.splice(i, 1);
+                store(K_HIST, a);
+                renderHist();
+              } else {
+                x.dataset.sure = 1;
+                x.textContent = "Yakin?";
+                setTimeout(function () {
+                  delete x.dataset.sure;
+                  x.textContent = "Hapus";
+                }, 2500);
+              }
+            };
+            act.appendChild(o);
+            act.appendChild(x);
+            li.appendChild(box);
+            li.appendChild(act);
+            ul.appendChild(li);
+          });
+        }
+        function save() {
+          var d = getData();
+          if (!d.nama || !digits(d.uang)) {
+            toast("Isi nama dan jumlah uang dulu");
+            return false;
+          }
+          var h = load(K_HIST, []),
+            idx = -1;
+          h.forEach(function (x, i) {
+            if (x.nomor === d.nomor) idx = i;
+          });
+          if (idx >= 0) h[idx] = d;
+          else h.unshift(d);
+          if (!store(K_HIST, h)) {
+            toast("Gagal menyimpan: penyimpanan browser tidak tersedia");
+            return false;
+          }
+          commitNumber(d.nomor);
+          store("kwitansi:penerima", d.penerima);
+          renderHist();
+          toast("Tersimpan di riwayat");
+          return true;
+        }
 
-  $('btnSave').addEventListener('click',save);
-  $('btnNew').addEventListener('click',blank);
-  $('btnPrint').addEventListener('click',function(){
-    save(); window.print();
-  });
+        $("btnSave").addEventListener("click", save);
+        $("btnNew").addEventListener("click", blank);
+        $("btnPrint").addEventListener("click", function () {
+          save();
+          window.print();
+        });
 
-  loadKop(); renderHist(); blank();
-})();
-</script>
-</body>
+        loadKop();
+        renderHist();
+        blank();
+      })();
+    </script>
+  </body>
 </html>
